@@ -1,0 +1,13 @@
+{
+  "name": "dos-orillas",
+  "private": true,
+  "type": "module",
+  "description": "Portal de noticias para la comunidad latinoamericana en España",
+  "scripts": {
+    "update": "node scripts/update.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  }
+}

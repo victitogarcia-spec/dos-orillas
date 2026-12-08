@@ -1,0 +1,37 @@
+# Dos Orillas
+
+Portal de noticias para la comunidad latinoamericana que vive en España.
+
+Cada 15 minutos un proceso automático:
+
+1. Lee los RSS de los medios de `feeds.json` (España y Latinoamérica).
+2. Elige las noticias nuevas más relevantes (política migratoria, comunidad, trabajo, remesas, cada país…).
+3. Lee cada artículo y pide a Claude una versión propia, de extensión similar, con el recuadro «Qué significa para ti» y la fuente citada.
+4. Guarda el resultado en `data/news.json`, que es lo que muestra la web (`index.html`).
+
+## Puesta en marcha (una sola vez)
+
+1. **Clave de la IA.** Crea una clave en [platform.claude.com](https://platform.claude.com) → *API keys* y añade saldo en *Billing*.
+2. **Guardar la clave en GitHub.** En este repositorio: *Settings → Secrets and variables → Actions → New repository secret*. Nombre: `ANTHROPIC_API_KEY`. Valor: la clave. Nunca la pegues en el código ni en un chat.
+3. **Publicar la web.** *Settings → Pages → Build and deployment*: Source «Deploy from a branch», rama `main`, carpeta `/ (root)`. La web quedará en `https://<tu-usuario>.github.io/dos-orillas/`.
+4. **Probar.** *Actions → Actualizar noticias → Run workflow*. En el registro verás qué fuentes responden y qué noticias se publican.
+
+## Ajustes opcionales
+
+En *Settings → Secrets and variables → Actions → Variables*:
+
+| Variable | Qué hace | Por defecto |
+|---|---|---|
+| `MODEL` | Modelo de Claude que redacta. `claude-haiku-5-5` es mucho más barato; `claude-opus-5-5` escribe mejor. | `claude-opus-5-5` |
+| `MAX_NEW` | Noticias nuevas como máximo en cada pasada de 15 minutos. | `6` |
+
+Para añadir o quitar medios, edita `feeds.json` (`region`: `ES`, `LATAM` o el código del país: `CO`, `VE`, `PE`, `EC`, `AR`, `HN`, `BO`, `MX`, `CU`, `DO`, `PY`, `CL`).
+
+## Probar en local
+
+```bash
+npm install
+DRY_RUN=1 node scripts/update.mjs                # solo muestra qué elegiría, sin gastar
+ANTHROPIC_API_KEY=... node scripts/update.mjs     # redacta de verdad
+npx serve .                                       # abre la web en http://localhost:3000
+```
