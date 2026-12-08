@@ -9,136 +9,122 @@
 <meta property="og:description" content="Lo que pasa aquí y lo que pasa en casa, explicado para ti.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta name="claude:search" content="Portal de noticias en español para la comunidad latinoamericana que vive en España. Reúne titulares de última hora por temas como política migratoria, trabajo y vivienda, comunidad, España, cada país de Latinoamérica, remesas, deportes y cultura. Se actualiza sola cada pocos minutos y se filtra por categoría, por país de origen y con un buscador, sobre un mapa de rutas entre ambas orillas del Atlántico. Es un agregador de noticias tipo portada de periódico digital.">
+<meta name="claude:search" content="Portal de noticias en español para la comunidad latinoamericana que vive en España. Reúne titulares de última hora por temas como política migratoria, trabajo y vivienda, comunidad, España, cada país de Latinoamérica, remesas, deportes y cultura. Se actualiza sola cada pocos minutos y se filtra por categoría, por país de origen y con un buscador, y por país de origen. Es un agregador de noticias tipo portada de periódico digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cercano y útil, como un vecino bien informado; periódico serio, no tabloide.
-   IDEA: un diario de dos orillas: España a un lado del Atlántico, tu país al otro.
-   PICTURE: mapa de rutas sobre el océano, un arco de cada país hasta España; pulsas tu país y filtra.
-   COLOUR and TYPE: océano profundo #0c4a6e dominante, blanco, coral #ff5a43 de acento, arena #f2c14e de apoyo; Literata + Inter.
-   LAYOUT: cabecera oceánica a todo ancho con el mapa, pestañas de sección, columna de noticias y lateral útil. */
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#0b1419);--ink:light-dark(#10202a,#e8eef2);--mute:light-dark(#5a6b75,#97a8b3);
- --line:light-dark(#e3e9ed,#1f2e37);--sea:light-dark(#0c4a6e,#0a2f45);--sea2:light-dark(#0f5f8a,#0e3d58);
- --coral:#ff5a43;--sand:#f2c14e;--card:light-dark(#f5f8fa,#111e26);--chip:light-dark(#e8f1f6,#16303f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ESTILO C CLARO: blanco, tinta casi negra, coral de acento; titulares Archivo condensada en mayúsculas, texto Inter. */
+:root{color-scheme:light;--bg:#fff;--ink:#111418;--mute:#5c6470;--line:#e3e6ea;--panel:#f3f4f6;--coral:#ff4d2e;--red:#d6361a;--hl:"Archivo",Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+a:hover h1,a:hover h2,a:hover h3{color:var(--red)}
+h1,h2,h3{font-family:var(--hl);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.005em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.strip{background:var(--sea);color:#e3f0f7;font-size:14px}
-.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-block:6px}
-.pick{display:flex;align-items:center;gap:8px}
-.pick select{min-height:36px;font-size:15px;border-color:transparent}
-.mast{text-align:center;padding-block:18px 14px;border-bottom:3px double var(--line)}
-.logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
-.logo b{font-family:Literata,serif;font-size:clamp(34px,5vw,50px);font-weight:700;letter-spacing:-.015em;line-height:1}
-.logo svg{flex:none;color:var(--ink)}
-.mast p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.fig{position:relative;min-height:220px;margin:4px 0 12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
-header select{border-color:transparent}
-select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+[hidden]{display:none!important}
+select,input{font:16px Inter,sans-serif;min-height:44px;border:1px solid #c9ced5;border-radius:0;background:var(--bg);color:var(--ink);padding:0 12px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.live{background:var(--coral);color:var(--ink);font-size:14px;font-weight:600}
+.live .wrap{display:flex;gap:16px;align-items:center;padding-block:8px}
+.live b{flex:none;background:var(--ink);color:var(--coral);font-family:var(--hl);font-stretch:75%;font-weight:800;letter-spacing:.06em;padding:2px 10px}
+.fl{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.fl a{flex:none;max-width:52ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl a:hover{text-decoration:underline}
+.fl time{margin-right:6px;font-variant-numeric:tabular-nums;opacity:.75}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;padding-block:24px 16px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--hl);font-stretch:75%;font-weight:800;font-size:clamp(44px,6vw,64px);line-height:.9;letter-spacing:-.01em}
+.logo span{color:var(--coral)}
+.mast p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.pick label{font-weight:600;color:var(--ink)}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
-.tabs a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;gap:6px;color:var(--mute)}
-.tabs a[aria-current=page]{background:var(--sea);color:#fff}
-.tabs a i{width:8px;height:8px;border-radius:50%;display:inline-block}
-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(20px,3vw,44px);padding:28px 0 56px}
+.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;font-weight:600;font-size:15px;color:#3d444e;min-height:48px;display:flex;align-items:center}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--coral)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:clamp(24px,3.4vw,44px);padding:28px 0 56px}
 .bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
-.bar h2{font-size:32px}
+.bar h2{font-size:26px}
 .bar input{width:min(100%,300px)}
-.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
-.lead a{display:block;text-decoration:none;border-radius:14px;padding:20px;background:var(--card)}
-.lead a:first-child{background:var(--sea2);color:#fff;grid-row:span 2}
-.lead a:first-child h3{font-size:clamp(22px,2.6vw,30px)}
-.lead a:first-child .src{color:#cfe3ee}
-.lead h3{font-size:19px;margin:8px 0}
-.list{list-style:none;margin:0;padding:0}
-.list li{border-top:1px solid var(--line)}
-.list a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;text-decoration:none}
-.list a:hover h3,.lead a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.list h3{font-size:18px;font-weight:600}
-.tag{font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap;align-self:start;margin-top:2px;color:#fff}
-.src{font-size:13px;color:var(--mute);grid-column:2}
-.src span{white-space:nowrap}
+.kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.src{font-size:13px;color:#636b77;margin-top:8px}
+.aqui{color:var(--red);font-weight:600}
+.top{display:block;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.top h3{font-size:clamp(32px,4.4vw,54px);line-height:.95;margin:12px 0 14px;max-width:22ch}
+.top p{font-size:18px;color:#3d444e;margin:0;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid a{display:block;padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.grid a:nth-child(2n){padding:22px 0 22px 24px;border-left:1px solid var(--line)}
+.grid h3{font-size:clamp(22px,2.4vw,30px);margin:10px 0 0}
+.list{list-style:none;margin:0;padding:0;counter-reset:n}
+.list li{border-bottom:1px solid var(--line);counter-increment:n}
+.list a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:16px 0}
+.list a::before{content:counter(n,decimal-leading-zero);grid-row:span 3;font-family:var(--hl);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:#c9ced5}
+.list h3{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-size:17px;font-weight:600;line-height:1.35;margin-top:4px}
+.list .src{margin-top:2px}
 .empty{padding:40px 0;color:var(--mute)}
-aside section{background:var(--card);border-radius:14px;padding:20px;margin-bottom:16px}
-aside h2{font-size:21px;margin-bottom:10px}
+.empty::before{display:none}
+aside section{background:var(--panel);padding:20px;margin-bottom:20px}
+aside h2{font-size:24px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{font:500 14px Inter,sans-serif;min-height:36px;padding:0 12px;border:1px solid #c9ced5;background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
 aside ul{list-style:none;padding:0;margin:0}
-aside li+li{margin-top:10px}
-aside li a{font-weight:500;text-decoration-color:var(--coral);text-underline-offset:3px}
-aside li small{display:block;color:var(--mute);font-size:13px}
-.mine h3{font-size:16px;font-weight:600;margin:0}
-.mine li a{text-decoration:none}
-.back{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--mute);text-decoration:none}
+.mine li+li{border-top:1px solid var(--line)}
+.mine li a{display:block;padding:10px 0}
+.mine h3{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-size:15px;font-weight:600;line-height:1.35}
+.mine small,.tram small{display:block;color:var(--mute);font-size:13px}
+.tram li a{display:block;padding:10px 0;font-weight:600}
+.tram li+li{border-top:1px solid var(--line)}
+.tram a:hover{color:var(--red)}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cta{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--ink);color:#fff;font-weight:600;margin-bottom:12px}
+.cta.wa{background:#1f9d55}
+.nlrow{display:flex;gap:8px}.nlrow input{flex:1}
+.nlrow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--coral);padding-left:10px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--mute)}
 .back:hover{color:var(--ink)}
-.dh h1{font-size:clamp(28px,3.6vw,42px);margin:12px 0 10px}
-.dh .src{font-size:14px}
+.dh h1{font-size:clamp(30px,4vw,46px);line-height:.95;margin:12px 0 12px}
 .sum{margin:22px 0;font-size:18px;max-width:62ch;border-top:1px solid var(--line);padding-top:18px}
-.sum p{margin:0 0 10px}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--coral);color:#fff;font-weight:600;text-decoration:none}
-.cta:hover{filter:brightness(1.05)}
-.relh{font-size:22px;margin:36px 0 8px}
 .sumlead{font-size:20px;line-height:1.5;margin:22px 0 18px;max-width:62ch;font-weight:500}
 .body{max-width:66ch;font-size:17px;line-height:1.7}
 .body p{margin:0 0 16px}
-.body h3{font-size:21px;margin:26px 0 10px}
-.ti{background:var(--chip);border-left:4px solid var(--coral);border-radius:0 14px 14px 0;padding:16px 20px;margin:22px 0;max-width:66ch}
-.ti h2{font-size:20px;margin-bottom:8px}
+.body h3{font-size:26px;margin:28px 0 10px}
+.ti{background:var(--panel);border-top:4px solid var(--coral);padding:18px 22px;margin:24px 0;max-width:66ch}
+.ti h2{font-size:24px;margin-bottom:8px}
 .ti ul{margin:0;padding-left:20px}.ti li+li{margin-top:6px}
 .fu{font-size:14px;color:var(--mute);max-width:66ch}
-.aqui{color:var(--coral);font-weight:600}
-.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
-.cta.wa{background:#1f9d55;width:100%;justify-content:center;margin-bottom:12px}
-.nlrow{display:flex;gap:8px}.nlrow input{flex:1}
-.nlrow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--sea);color:#fff;cursor:pointer}
+.fu a{text-decoration:underline}
+.relh{font-size:28px;margin:36px 0 8px}
+footer{background:var(--ink);color:#c9ced5;font-size:14px;padding:28px 0}
 .foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
-.fl2{display:flex;flex-wrap:wrap;gap:8px 18px}.fl2 a{color:#fff}
-.flash{background:var(--chip);border-bottom:1px solid var(--line)}
-.flash .wrap{display:flex;gap:14px;align-items:center;padding-block:8px;font-size:15px}
-.flash b{flex:none;color:var(--coral)}
-.fl{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
-.fl a{flex:none;max-width:46ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-.fl a:hover{text-decoration:underline}
-.fl time{color:var(--mute);margin-right:6px;font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-.note{font-size:13px;color:var(--mute);border-left:3px solid var(--sand);padding-left:10px}
-footer{background:var(--sea);color:#cfe3ee;font-size:14px;padding:24px 0}
+.fl2{display:flex;flex-wrap:wrap;gap:8px 18px}.fl2 a{color:#fff}.fl2 a:hover{text-decoration:underline}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.fig{min-height:240px}.lead{grid-template-columns:minmax(0,1fr)}.lead a:first-child{grid-row:auto}}
-@media(prefers-reduced-motion:no-preference){.arc{stroke-dasharray:4 6;animation:flow 2.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-20}}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.grid a,.grid a:nth-child(2n){padding:18px 0;border-left:0}.tabs{gap:20px}}
 </style>
 </head>
 <body>
-<header>
- <div class="strip"><div class="wrap">
-  <span id="meta">Cargando noticias…</span>
-  <span class="pick"><label for="pais">Soy de</label><select id="pais"></select></span>
- </div></div>
- <div class="wrap mast">
-  <a class="logo" href="#portada" aria-label="Dos Orillas, portada">
-   <svg width="40" height="40" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="7" fill="#f2c14e"/><circle cx="25" cy="17" r="7" fill="#ff5a43"/><path d="M9 17 Q17 4 25 17" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-   <b>Dos Orillas</b>
-  </a>
-  <p>Noticias de aquí y de allá para la comunidad latinoamericana en España</p>
+<div class="live" id="flash" hidden><div class="wrap"><b>EN DIRECTO</b><div class="fl" id="fl"></div></div></div>
+<header class="wrap mast">
+ <div>
+  <a class="logo" href="#portada" aria-label="Dos Orillas, portada">DOS ORILLAS<span>.</span></a>
+  <p>Lo que pasa en España y en tu país, contado para ti</p>
  </div>
+ <div class="pick"><span id="meta">Cargando noticias…</span><label for="pais">Soy de</label><select id="pais"></select></div>
 </header>
 <nav><div class="wrap tabs" id="tabs"></div></nav>
-<div class="flash" id="flash" hidden><div class="wrap"><b>Última hora</b><div class="fl" id="fl"></div></div></div>
 <div class="wrap">
  <main>
   <div id="feed">
    <div class="bar"><h2 id="sec">Portada</h2><input id="q" type="search" placeholder="Buscar en los titulares" aria-label="Buscar en los titulares"></div>
-   <div class="lead" id="lead"></div>
-   <ul class="list" id="list"></ul>
+   <div id="lead"></div>
+   <ol class="list" id="list"></ol>
   </div>
   <article id="det" hidden></article>
   <aside>
    <section class="mine"><h2 id="mineh">Desde tu país</h2>
-    <div class="fig" id="map" role="img" aria-label="Mapa de rutas desde cada país latinoamericano hasta España"><svg id="mapsvg"></svg></div>
+    <div class="chips" id="chips"></div>
     <ul id="mine"></ul></section>
    <section id="join" hidden>
     <h2>Recíbelo cada día</h2>
@@ -149,14 +135,14 @@ footer{background:var(--sea);color:#cfe3ee;font-size:14px;padding:24px 0}
      <div class="nlrow"><input id="nlmail" type="email" name="email" required placeholder="tu@correo.com" autocomplete="email"><button type="submit">Suscribirme</button></div>
     </form>
    </section>
-   <section>
+   <section class="tram">
     <h2>Trámites útiles</h2>
     <ul>
-     <li><a href="https://icp.administracionelectronica.gob.es/icpplus/index.html">Cita previa de extranjería</a><small>Huellas, TIE, NIE y renovaciones</small></li>
-     <li><a href="https://www.inclusion.gob.es/web/migraciones">Portal de Inmigración</a><small>Permisos de residencia y trabajo, arraigo</small></li>
-     <li><a href="https://portal.seg-social.gob.es/">Seguridad Social</a><small>Número de afiliación, vida laboral</small></li>
-     <li><a href="https://www.sepe.es/">SEPE</a><small>Empleo y prestaciones</small></li>
-     <li><a href="https://sede.mjusticia.gob.es/">Nacionalidad española</a><small>Estado del expediente</small></li>
+     <li><a href="https://icp.administracionelectronica.gob.es/icpplus/index.html">Cita previa de extranjería ↗<small>Huellas, TIE, NIE y renovaciones</small></a></li>
+     <li><a href="https://www.inclusion.gob.es/web/migraciones">Portal de Inmigración ↗<small>Permisos de residencia y trabajo, arraigo</small></a></li>
+     <li><a href="https://portal.seg-social.gob.es/">Seguridad Social ↗<small>Número de afiliación, vida laboral</small></a></li>
+     <li><a href="https://www.sepe.es/">SEPE ↗<small>Empleo y prestaciones</small></a></li>
+     <li><a href="https://sede.mjusticia.gob.es/">Nacionalidad española ↗<small>Estado del expediente</small></a></li>
     </ul>
    </section>
    <p class="note" id="note">Dos Orillas reescribe cada noticia con sus propias palabras a partir de medios de España y Latinoamérica, y cita siempre la fuente original. Se actualiza cada pocos minutos.</p>
@@ -186,8 +172,8 @@ const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));if(m<60)retur
 const slug=n=>n.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')+'-'+n.id;
 const link=n=>n.a?'noticias/'+slug(n)+'.html':'#noticia-'+n.id;
 const orig=n=>'https://news.google.com/search?q='+encodeURIComponent('"'+n.t+'"')+'&hl=es&gl=ES&ceid=ES:es';
-const tag=n=>{const c=CATS[n.k];const lbl=n.k==='latam'&&n.p?PAISES[n.p][0]:c.n;return `<span class="tag" style="background:${c.c}">${esc(lbl)}</span>`};
-const srcl=n=>`${n.a?'<b class="aqui">Leer aquí</b> · ':''}<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>${n.p&&n.k!=='latam'?' · <span>'+esc(PAISES[n.p][0])+'</span>':''}`;
+const tag=n=>{const c=CATS[n.k];const lbl=c.n+(n.p?' · '+PAISES[n.p][0]:'');return `<div class="kick">${esc(lbl)}</div>`};
+const srcl=n=>`${n.a?'<b class="aqui">Leer aquí</b> · ':''}<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>`;
 
 const TABS=[['portada','Portada']].concat(Object.entries(CATS).map(([k,v])=>[k,v.n]));
 const byId=id=>D.find(n=>n.id===id);
@@ -204,7 +190,7 @@ function detail(n){
   <p class="fu">Redactado por Dos Orillas a partir de: ${n.a.fuentes.map(([f,u])=>u?`<a href="${esc(u)}">${esc(f)}</a>`:esc(f)).join(', ')}.</p>`
   :`<div class="sum"><p>Estamos preparando la versión de Dos Orillas de esta noticia.</p></div>`}
   <h2 class="relh">Más sobre este tema</h2>
-  <ul class="list">${rel.concat(more).map(x=>`<li><a href="${link(x)}">${tag(x)}<h3>${esc(x.t)}</h3><div class="src">${srcl(x)}</div></a></li>`).join('')}</ul>`;
+  <ol class="list">${rel.concat(more).map(x=>`<li><a href="${link(x)}"><span>${tag(x)}<h3>${esc(x.t)}</h3><div class="src">${srcl(x)}</div></span></a></li>`).join('')}</ol>`;
 }
 
 function render(){
@@ -212,7 +198,7 @@ function render(){
  const det=r.startsWith('noticia-')?byId(r.slice(8)):null;
  $('feed').hidden=!!det;$('det').hidden=!det;
  if(det){detail(det);r=det.k}
- $('tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${k!=='portada'?`<i style="background:${CATS[k].c}"></i>`:''}${esc(n)}</a>`).join('');
+ $('tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${esc(n)}</a>`).join('');
  let items=D;
  if(r==='latam'&&pais)items=D.filter(n=>n.k==='latam').sort((a,b)=>(b.p===pais)-(a.p===pais)||b.d-a.d);
  else if(r!=='portada')items=D.filter(n=>n.k===r);
@@ -220,19 +206,19 @@ function render(){
  if(r!=='portada'&&!(r==='latam'&&pais))items=items.slice().sort((a,b)=>!!b.a-!!a.a||b.d-a.d);
  if(q)items=items.filter(n=>(n.t+' '+n.s).toLowerCase().includes(q));
  $('sec').textContent=r==='portada'?'Portada':CATS[r].n;
- const lead=q?[]:items.slice(0,3),rest=q?items:items.slice(3);
- $('lead').style.display=lead.length?'':'none';
- $('lead').innerHTML=lead.map(n=>`<a href="${link(n)}">${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a>`).join('');
- $('list').innerHTML=rest.length?rest.map(n=>`<li><a href="${link(n)}">${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a></li>`).join(''):(lead.length?'':'<li class="empty">No hay titulares que coincidan con tu búsqueda.</li>');
+ const lead=q?[]:items.slice(0,5),rest=q?items:items.slice(5);
+ const li=n=>`<li><a href="${link(n)}"><span>${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></span></a></li>`;
+ $('lead').innerHTML=lead.length?`<a class="top" href="${link(lead[0])}">${tag(lead[0])}<h3>${esc(lead[0].t)}</h3>${lead[0].a?`<p>${esc(lead[0].a.sum)}</p>`:''}<div class="src">${srcl(lead[0])}</div></a>`+(lead.length>1?`<div class="grid">${lead.slice(1).map(n=>`<a href="${link(n)}">${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a>`).join('')}</div>`:''):'';
+ $('list').innerHTML=rest.length?rest.map(li).join(''):(lead.length?'':'<li class="empty">No hay titulares que coincidan con tu búsqueda.</li>');
  const mine=pais?D.filter(n=>n.p===pais).slice(0,5):[];
  $('mineh').textContent=pais?'Desde '+PAISES[pais][0]:'Desde tu país';
- $('mine').innerHTML=pais?(mine.length?mine.map(n=>`<li><a href="${link(n)}"><h3>${esc(n.t)}</h3><small>${esc(n.s)} · ${ago(n.d)}</small></a></li>`).join(''):'<li>Aún no hay titulares de hoy.</li>'):'<li>Elige tu país arriba o pulsa su punto en el mapa y verás aquí sus noticias.</li>';
+ $('mine').innerHTML=pais?(mine.length?mine.map(n=>`<li><a href="${link(n)}"><h3>${esc(n.t)}</h3><small>${esc(n.s)} · ${ago(n.d)}</small></a></li>`).join(''):'<li>Aún no hay titulares de hoy.</li>'):'<li class="hint">Elige tu país y verás aquí sus noticias.</li>';
  const now=Date.now(),flash=D.filter(n=>n.a&&now-n.d<3*36e5).slice(0,6);
  $('flash').hidden=!flash.length;
  $('fl').innerHTML=flash.map(n=>`<a href="${link(n)}"><time>${new Date(n.d).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</time>${esc(n.t)}</a>`).join('');
  const hoy=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('meta').textContent=hoy.charAt(0).toUpperCase()+hoy.slice(1)+(UPDATED?' · Actualizado '+ago(UPDATED):'');
- drawMap();
+ $('chips').innerHTML=Object.entries(PAISES).sort((a,b)=>a[1][0].localeCompare(b[1][0],'es')).map(([c,v])=>`<button type="button" data-c="${c}" aria-pressed="${c===pais}">${esc(v[0])}</button>`).join('');
 }
 
 const sel=$('pais');
@@ -243,36 +229,7 @@ sel.addEventListener('change',()=>setPais(sel.value));
 $('q').addEventListener('input',render);
 window.addEventListener('hashchange',()=>{$('q').value='';render();if(route().startsWith('noticia-'))window.scrollTo(0,0)});
 
-const svg=$('mapsvg');
-function drawMap(){
- const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
- const lon0=-108,lon1=4,lat0=-40,lat1=46;
- const sx=W/(lon1-lon0),sy=H/(lat1-lat0),s=Math.min(sx,sy);
- const ox=(W-(lon1-lon0)*s)/2,oy=(H-(lat1-lat0)*s)/2;
- const P=(lo,la)=>[ox+(lo-lon0)*s,oy+(lat1-la)*s];
- const [ex,ey]=P(-3.7,40.4);
- const small=W<520;
- let g=`<defs><radialGradient id="sea" cx="60%" cy="40%" r="75%"><stop offset="0" stop-color="#1a7aa8"/><stop offset="1" stop-color="#0a3a57"/></radialGradient></defs>`;
- g+=`<rect width="${W}" height="${H}" rx="18" fill="url(#sea)"/>`;
- for(let i=1;i<6;i++){const y=H*i/6;g+=`<path d="M0 ${y} Q${W/2} ${y-10} ${W} ${y}" stroke="#ffffff" stroke-opacity=".07" fill="none"/>`}
- for(const [c,[n,lo,la]] of Object.entries(PAISES)){
-  const [x,y]=P(lo,la),on=c===pais;
-  const cx=(x+ex)/2,cy=Math.min(y,ey)-Math.abs(ex-x)*.28;
-  g+=`<path class="${on?'arc':''}" d="M${x} ${y} Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="${on?'#ff5a43':'#ffffff'}" stroke-opacity="${on?1:.22}" stroke-width="${on?2.5:1.2}"/>`;
- }
- for(const [c,[n,lo,la]] of Object.entries(PAISES)){
-  const [x,y]=P(lo,la),on=c===pais;
-  const right=lo>-75;
-  g+=`<g data-c="${c}" style="cursor:pointer" tabindex="0" role="button" aria-label="${esc(n)}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?8:5.5}" fill="${on?'#ff5a43':'#f2c14e'}" stroke="#0a3a57" stroke-width="2"/>`;
-  if(!small||on)g+=`<text x="${right?x+10:x-10}" y="${y+4}" text-anchor="${right?'start':'end'}" fill="#fff" font-size="${on?14:12}" font-weight="${on?600:400}" font-family="Inter,sans-serif">${esc(n)}</text>`;
-  g+=`</g>`;
- }
- g+=`<circle cx="${ex}" cy="${ey}" r="10" fill="#ff5a43" stroke="#fff" stroke-width="2.5"/><text x="${ex-14}" y="${ey-14}" text-anchor="end" fill="#fff" font-size="15" font-weight="600" font-family="Inter,sans-serif">España</text>`;
- svg.innerHTML=g;
-}
-svg.addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t)setPais(t.dataset.c===pais?'':t.dataset.c)});
-svg.addEventListener('keydown',e=>{const t=e.target.closest('[data-c]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setPais(t.dataset.c===pais?'':t.dataset.c)}});
-const ro=new ResizeObserver(drawMap);ro.observe(svg);
+$('chips').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(t)setPais(t.dataset.c===pais?'':t.dataset.c)});
 async function load(){
  try{
   const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});

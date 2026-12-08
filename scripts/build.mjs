@@ -22,7 +22,6 @@ const fecha = (d) => new Date(d).toLocaleString("es-ES", { timeZone: "Europe/Mad
 const hoy = () => { const s = new Date().toLocaleDateString("es-ES", { timeZone: "Europe/Madrid", weekday: "long", day: "numeric", month: "long", year: "numeric" }); return s[0].toUpperCase() + s.slice(1); };
 const blank = (v, label) => v ? esc(v) : `<span class="blank">${label} (pendiente)</span>`;
 
-const LOGO = `<svg width="36" height="36" viewBox="0 0 34 34" aria-hidden="true"><circle cx="9" cy="17" r="7" fill="#f2c14e"/><circle cx="25" cy="17" r="7" fill="#ff5a43"/><path d="M9 17 Q17 4 25 17" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 const ICON = {
   wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>`,
   link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>`,
@@ -46,16 +45,16 @@ function shell({ title, desc, path, depth, head = "", body, current = "" }) {
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}assets/site.css">
 ${head}${gc}
 </head>
 <body>
-<header>
- <div class="strip"><div class="wrap"><span>${hoy()}</span><a href="${up}./">Ir a la portada</a></div></div>
- <div class="wrap mast"><a class="logo" href="${up}./" aria-label="${esc(site.name)}, portada">${LOGO}<b>${esc(site.name)}</b></a></div>
+<header class="wrap mast">
+ <a class="logo" href="${up}./" aria-label="${esc(site.name)}, portada">${esc(site.name.toUpperCase())}<span>.</span></a>
+ <span class="today">${hoy()} · <a href="${up}./">Ir a la portada</a></span>
 </header>
-<nav><div class="wrap tabs">${Object.entries(CATS).map(([k, [n, c]]) => `<a href="${up}./#${k}"${k === current ? ' aria-current="page"' : ""}><i style="background:${c}"></i>${n}</a>`).join("")}</div></nav>
+<nav><div class="wrap tabs">${Object.entries(CATS).map(([k, [n, c]]) => `<a href="${up}./#${k}"${k === current ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div></nav>
 ${body}
 <footer><div class="wrap"><span>${esc(site.name)} reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span>
 <nav><a href="${up}quienes-somos.html">Quiénes somos</a><a href="${up}quienes-somos.html#correcciones">Correcciones</a><a href="${up}aviso-legal.html">Aviso legal y privacidad</a>${site.whatsapp ? `<a href="${esc(site.whatsapp)}">Canal de WhatsApp</a>` : ""}</nav></div></footer>
@@ -75,8 +74,8 @@ function shareBar(n, url) {
 
 function articlePage(n, all) {
   const path = `noticias/${slug(n)}.html`, url = `${BASE}/${path}`;
-  const [cn, cc] = CATS[n.k];
-  const label = n.k === "latam" && PAISES[n.p] ? PAISES[n.p] : cn;
+  const [cn] = CATS[n.k];
+  const label = cn + (PAISES[n.p] ? " · " + PAISES[n.p] : "");
   const rel = all.filter((x) => x !== n && (n.p ? x.p === n.p : x.k === n.k)).slice(0, 5);
   if (rel.length < 4) rel.push(...all.filter((x) => x !== n && x.k === n.k && !rel.includes(x)).slice(0, 5 - rel.length));
   const src = n.a.fuentes || [];
@@ -91,7 +90,7 @@ function articlePage(n, all) {
   const body = `<main class="art">
 <a class="back" href="../#${n.k}">← ${esc(cn)}</a>
 <article>
-<a class="tag" style="background:${cc}" href="../#${n.k}">${esc(label)}</a>
+<a class="kick" href="../#${n.k}">${esc(label)}</a>
 <h1>${esc(n.t)}</h1>
 <p class="meta">${esc(site.name)} · ${fecha(n.pub || n.d)} · Fuente: ${esc(n.s)}</p>
 ${shareBar(n, url)}
