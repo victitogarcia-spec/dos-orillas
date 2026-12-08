@@ -1,48 +1,46 @@
-/* Dos Orillas, estilo C claro: páginas de noticia y páginas fijas */
-:root{color-scheme:light;--bg:#fff;--ink:#111418;--mute:#5c6470;--line:#e3e6ea;--panel:#f3f4f6;--coral:#ff4d2e;--red:#d6361a;--hl:"Archivo",Inter,system-ui,sans-serif}
+/* Dos Orillas, estilo A (diario clásico): páginas de noticia y páginas fijas */
+:root{color-scheme:light;--bg:#fff;--ink:#16120f;--mute:#5f5750;--line:#d9d2ca;--panel:#f4efe9;--coral:#b3261e;--red:#b3261e;--hl:"Newsreader",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:var(--hl);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1,h2,h3{font-family:var(--hl);font-weight:700;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.005em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap;padding-block:20px 14px;border-bottom:1px solid var(--line)}
-.logo{font-family:var(--hl);font-stretch:75%;font-weight:800;font-size:clamp(36px,5vw,52px);line-height:.9;letter-spacing:-.01em;text-decoration:none}
-.logo span{color:var(--coral)}
-.today{font-size:14px;color:var(--mute)}
+.mast{text-align:center;padding-block:18px 14px}
+.logo{font-family:var(--hl);font-weight:700;font-size:clamp(38px,5.4vw,56px);line-height:1;letter-spacing:-.02em;text-decoration:none}
+.today{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .today a{color:var(--ink);font-weight:600}
-nav{border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none}
-.tabs a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:#3d444e;min-height:48px;display:flex;align-items:center}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--coral)}
+nav{border-top:3px double var(--ink);border-bottom:1px solid var(--ink)}
+.tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+.tabs a{flex:none;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);min-height:46px;display:flex;align-items:center}
+.tabs a:hover,.tabs a[aria-current=page]{color:var(--red)}
 main.art{max-width:780px;margin:0 auto;padding:24px max(4vw,16px) 56px}
 .back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--mute);text-decoration:none}
 .back:hover{color:var(--ink)}
-.kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.art h1{font-size:clamp(30px,4vw,46px);line-height:.95;margin:12px 0 12px}
-.meta{font-size:14px;color:#636b77}
+.kick{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.art h1{font-size:clamp(30px,4vw,44px);line-height:1.08;margin:12px 0 12px}
+.meta{font-size:14px;color:#6b625a}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.share a,.share button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid #c9ced5;background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
+.share a,.share button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer}
 .share .wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
 .share svg{width:18px;height:18px;flex:none}
 .sumlead{font-size:20px;line-height:1.5;margin:8px 0 18px;font-weight:500}
 .body{font-size:17px;line-height:1.7}
 .body p{margin:0 0 16px}
-.body h3,.page h2{font-size:26px;margin:28px 0 10px}
-.ti{background:var(--panel);border-top:4px solid var(--coral);padding:18px 22px;margin:24px 0}
-.ti h2{font-size:24px;margin-bottom:8px}
+.body h3,.page h2{font-size:23px;margin:28px 0 10px}
+.ti{background:var(--panel);border-top:3px solid var(--ink);padding:18px 22px;margin:24px 0}
+.ti h2{font-size:21px;margin-bottom:8px}
 .ti ul{margin:0;padding-left:20px}.ti li+li{margin-top:6px}
 .fu{font-size:14px;color:var(--mute)}
 .rel{list-style:none;margin:0;padding:0}
 .rel li{border-bottom:1px solid var(--line)}
 .rel a{display:block;padding:14px 0;text-decoration:none}
-.rel a:hover h3{color:var(--red)}
-.rel h3{font-family:Inter,sans-serif;font-stretch:100%;text-transform:none;font-size:17px;font-weight:600;line-height:1.35;margin-bottom:4px}
-.relh{font-size:28px;margin:36px 0 8px}
+.rel a:hover h3{text-decoration:underline}
+.rel h3{font-size:19px;font-weight:600;line-height:1.25;margin-bottom:4px}
+.relh{font-size:22px;margin:36px 0 8px}
 .page{max-width:780px;margin:0 auto;padding:28px max(4vw,16px) 56px;font-size:17px;line-height:1.7}
 .page h1{font-size:clamp(34px,5vw,52px);margin-bottom:16px}
 .blank{background:var(--panel);padding:0 6px;color:var(--mute)}
-footer{background:var(--ink);color:#c9ced5;font-size:14px;padding:28px 0}
+footer{background:var(--ink);color:#d9d2ca;font-size:14px;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 footer nav{border:0;display:flex;flex-wrap:wrap;gap:8px 18px}
 footer a{color:#fff}

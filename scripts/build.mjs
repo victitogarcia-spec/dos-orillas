@@ -45,13 +45,13 @@ function shell({ title, desc, path, depth, head = "", body, current = "" }) {
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}assets/site.css">
 ${head}${gc}
 </head>
 <body>
 <header class="wrap mast">
- <a class="logo" href="${up}./" aria-label="${esc(site.name)}, portada">${esc(site.name.toUpperCase())}<span>.</span></a>
+ <a class="logo" href="${up}./" aria-label="${esc(site.name)}, portada">${esc(site.name)}</a>
  <span class="today">${hoy()} · <a href="${up}./">Ir a la portada</a></span>
 </header>
 <nav><div class="wrap tabs">${Object.entries(CATS).map(([k, [n, c]]) => `<a href="${up}./#${k}"${k === current ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div></nav>
