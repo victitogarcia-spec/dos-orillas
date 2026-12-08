@@ -22,8 +22,11 @@ En *Settings → Secrets and variables → Actions → Variables*:
 
 | Variable | Qué hace | Por defecto |
 |---|---|---|
-| `MODEL` | Modelo de Claude que redacta. `claude-haiku-5-5` es mucho más barato; `claude-opus-5-5` escribe mejor. | `claude-opus-5-5` |
-| `MAX_NEW` | Noticias nuevas como máximo en cada pasada de 15 minutos. | `6` |
+| `MODEL` | Modelo de Claude que redacta. `claude-opus-5-5` escribe mejor pero cuesta unas 40 veces más. | `claude-haiku-5-5` |
+| `MAX_NEW` | Noticias nuevas como máximo en cada pasada de 15 minutos. | `2` |
+| `MAX_PER_DAY` | Noticias redactadas como máximo en 24 horas (controla el gasto). | `30` |
+
+Con Haiku y 30 noticias al día el gasto es de aproximadamente 1-2 € al mes.
 
 Para añadir o quitar medios, edita `feeds.json` (`region`: `ES`, `LATAM` o el código del país: `CO`, `VE`, `PE`, `EC`, `AR`, `HN`, `BO`, `MX`, `CU`, `DO`, `PY`, `CL`).
 

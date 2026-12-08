@@ -4,16 +4,18 @@
 //
 // Variables de entorno:
 //   ANTHROPIC_API_KEY  clave de la API de Claude (obligatoria para redactar)
-//   MODEL              modelo a usar (por defecto claude-opus-5-5)
-//   MAX_NEW            noticias nuevas a redactar por ejecución (por defecto 6)
+//   MODEL              modelo a usar (por defecto claude-haiku-5-5)
+//   MAX_NEW            noticias nuevas a redactar por ejecución (por defecto 2)
+//   MAX_PER_DAY        máximo de noticias redactadas en 24 horas (por defecto 30)
 //   DRY_RUN=1          no llama a la IA: solo muestra qué noticias elegiría
 
 import fs from "node:fs";
 import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 
-const MODEL = process.env.MODEL || "claude-opus-5-5";
-const MAX_NEW = Number(process.env.MAX_NEW || 6);
+const MODEL = process.env.MODEL || "claude-haiku-5-5";
+const MAX_NEW = Number(process.env.MAX_NEW || 2);
+const MAX_PER_DAY = Number(process.env.MAX_PER_DAY || 30);
 const DRY_RUN = process.env.DRY_RUN === "1";
 const DATA = "data/news.json";
 const KEEP_DAYS = 7;
@@ -139,12 +141,16 @@ async function rewrite(item, text) {
     }],
   };
   let res;
-  try {
-    // Si el modelo rechaza la petición, la API la reintenta en otro modelo (fallbacks).
-    res = await client.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
-  } catch (e) {
-    if (!(e instanceof Anthropic.BadRequestError)) throw e;
+  if (MODEL.includes("haiku")) {
     res = await client.messages.create(params);
+  } else {
+    try {
+      // Si el modelo rechaza la petición, la API la reintenta en otro modelo (fallbacks).
+      res = await client.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
+    } catch (e) {
+      if (!(e instanceof Anthropic.BadRequestError)) throw e;
+      res = await client.messages.create(params);
+    }
   }
   if (res.stop_reason === "refusal") { console.log("  · la IA declinó esta noticia"); return null; }
   if (res.stop_reason === "max_tokens") { console.log("  · respuesta incompleta"); return null; }
@@ -175,12 +181,14 @@ async function main() {
     byKey.set(it.key, it);
   }
   const queue = [...byKey.values()].sort((a, b) => priority(b) - priority(a));
-  console.log(`${queue.length} noticias nuevas; se redactan hasta ${MAX_NEW}.`);
+  const today = store.items.filter((i) => i.pub && i.pub > Date.now() - 864e5).length;
+  const limit = Math.max(0, Math.min(MAX_NEW, MAX_PER_DAY - today));
+  console.log(`${queue.length} noticias nuevas; ${today} redactadas en las últimas 24 h; en esta pasada se redactan hasta ${limit}.`);
 
   const skipped = new Set(store.skipped || []);
   let done = 0;
   for (const it of queue) {
-    if (done >= MAX_NEW) break;
+    if (done >= limit) break;
     console.log(`→ [${it.source}] ${it.title}`);
     if (DRY_RUN) { done++; continue; }
     const text = await articleText(it);
@@ -196,7 +204,7 @@ async function main() {
     const k = SECTIONS.includes(out.seccion) ? out.seccion : (it.region === "ES" ? "espana" : "latam");
     const p = COUNTRIES[out.pais] ? out.pais : (COUNTRIES[it.region] ? it.region : "");
     store.items.push({
-      id: shortId(it.key), key: it.key, t: out.titular, s: it.source, d: it.date, k, p,
+      id: shortId(it.key), key: it.key, t: out.titular, s: it.source, d: it.date, pub: Date.now(), k, p,
       a: { sum: out.entradilla, body: out.cuerpo, ti: out.que_significa?.length ? out.que_significa : null, fuentes: [[it.source, it.link]] },
     });
     done++;
