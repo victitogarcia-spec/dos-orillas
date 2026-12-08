@@ -127,7 +127,7 @@ function legalPage() {
   const body = `<main class="page">
 <h1>Aviso legal y privacidad</h1>
 <h2>Titular del sitio</h2>
-<p>En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información, el titular de este sitio web es ${blank(site.owner, "nombre del titular")}, con NIF ${blank(site.nif, "NIF")} y correo de contacto ${blank(site.email, "correo")}.</p>
+<p>En cumplimiento de la Ley 34/2002 de Servicios de la Sociedad de la Información, el titular de este sitio web es ${blank(site.owner, "nombre del titular")}${site.nif ? `, con NIF ${esc(site.nif)},` : ""} y su correo de contacto es ${blank(site.email, "correo")}.</p>
 <h2>Contenidos</h2>
 <p>Las noticias de ${esc(site.name)} son textos propios elaborados a partir de informaciones publicadas por otros medios, que se citan y enlazan en cada caso. Los derechos de los textos originales pertenecen a sus autores y medios. Los contenidos son informativos y no constituyen asesoramiento legal, fiscal ni financiero.</p>
 <h2>Privacidad</h2>
