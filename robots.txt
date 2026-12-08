@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://victitogarcia-spec.github.io/dos-orillas/sitemap.xml

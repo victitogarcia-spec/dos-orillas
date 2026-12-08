@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dos Orillas</title>
+<title>Dos Orillas · Noticias para latinoamericanos en España</title>
+<meta name="description" content="Lo que pasa aquí y lo que pasa en casa, explicado para ti: política migratoria, trabajo, comunidad, remesas y noticias de cada país latinoamericano.">
+<meta property="og:title" content="Dos Orillas · Noticias para latinoamericanos en España">
+<meta property="og:description" content="Lo que pasa aquí y lo que pasa en casa, explicado para ti.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
 <meta name="claude:search" content="Portal de noticias en español para la comunidad latinoamericana que vive en España. Reúne titulares de última hora por temas como política migratoria, trabajo y vivienda, comunidad, España, cada país de Latinoamérica, remesas, deportes y cultura. Se actualiza sola cada pocos minutos y se filtra por categoría, por país de origen y con un buscador, sobre un mapa de rutas entre ambas orillas del Atlántico. Es un agregador de noticias tipo portada de periódico digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -86,6 +91,12 @@ aside li small{display:block;color:var(--mute);font-size:13px}
 .ti ul{margin:0;padding-left:20px}.ti li+li{margin-top:6px}
 .fu{font-size:14px;color:var(--mute);max-width:66ch}
 .aqui{color:var(--coral);font-weight:600}
+.hint{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cta.wa{background:#1f9d55;width:100%;justify-content:center;margin-bottom:12px}
+.nlrow{display:flex;gap:8px}.nlrow input{flex:1}
+.nlrow button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--sea);color:#fff;cursor:pointer}
+.foot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.fl2{display:flex;flex-wrap:wrap;gap:8px 18px}.fl2 a{color:#fff}
 .flash{background:var(--chip);border-bottom:1px solid var(--line)}
 .flash .wrap{display:flex;gap:14px;align-items:center;padding-block:8px;font-size:15px}
 .flash b{flex:none;color:var(--coral)}
@@ -129,6 +140,15 @@ footer{background:var(--sea);color:#cfe3ee;font-size:14px;padding:24px 0}
    <section class="mine"><h2 id="mineh">Desde tu país</h2>
     <div class="fig" id="map" role="img" aria-label="Mapa de rutas desde cada país latinoamericano hasta España"><svg id="mapsvg"></svg></div>
     <ul id="mine"></ul></section>
+   <section id="join" hidden>
+    <h2>Recíbelo cada día</h2>
+    <p class="hint">Las noticias que te afectan, sin tener que buscarlas.</p>
+    <a id="wa" class="cta wa" hidden>Unirme al canal de WhatsApp</a>
+    <form id="nl" hidden method="post" target="_blank">
+     <label for="nlmail" class="hint">Boletín por correo</label>
+     <div class="nlrow"><input id="nlmail" type="email" name="email" required placeholder="tu@correo.com" autocomplete="email"><button type="submit">Suscribirme</button></div>
+    </form>
+   </section>
    <section>
     <h2>Trámites útiles</h2>
     <ul>
@@ -143,7 +163,7 @@ footer{background:var(--sea);color:#cfe3ee;font-size:14px;padding:24px 0}
   </aside>
  </main>
 </div>
-<footer><div class="wrap">Dos Orillas reúne titulares de medios de España y Latinoamérica. Cada noticia pertenece a su medio.</div></footer>
+<footer><div class="wrap foot"><span>Dos Orillas reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span><span class="fl2"><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#correcciones">Correcciones</a><a href="aviso-legal.html">Aviso legal y privacidad</a></span></div></footer>
 <script>
 {
 const CATS={
@@ -157,13 +177,14 @@ const CATS={
  cultura:{n:'Cultura y planes',c:'#d9480f'}
 };
 const PAISES={CO:['Colombia',-74.1,4.6],VE:['Venezuela',-66.9,10.5],PE:['Perú',-77,-12],EC:['Ecuador',-78.5,-0.2],AR:['Argentina',-58.4,-34.6],HN:['Honduras',-87.2,14.1],BO:['Bolivia',-68.1,-16.5],MX:['México',-99.1,19.4],CU:['Cuba',-82.4,23.1],DO:['R. Dominicana',-69.9,18.5],PY:['Paraguay',-57.6,-25.3],CL:['Chile',-70.6,-33.4]};
-let D=[],UPDATED=0;
+let D=[],UPDATED=0,SITE=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let pais=store.get('do-pais')||'';
 const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+' h';const dd=Math.round(h/24);return dd===1?'ayer':'hace '+dd+' días'};
-const link=n=>'#noticia-'+n.id;
+const slug=n=>n.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')+'-'+n.id;
+const link=n=>n.a?'noticias/'+slug(n)+'.html':'#noticia-'+n.id;
 const orig=n=>'https://news.google.com/search?q='+encodeURIComponent('"'+n.t+'"')+'&hl=es&gl=ES&ceid=ES:es';
 const tag=n=>{const c=CATS[n.k];const lbl=n.k==='latam'&&n.p?PAISES[n.p][0]:c.n;return `<span class="tag" style="background:${c.c}">${esc(lbl)}</span>`};
 const srcl=n=>`${n.a?'<b class="aqui">Leer aquí</b> · ':''}<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>${n.p&&n.k!=='latam'?' · <span>'+esc(PAISES[n.p][0])+'</span>':''}`;
@@ -260,6 +281,11 @@ async function load(){
   D=(j.items||[]).filter(n=>CATS[n.k]).map(n=>({...n,p:PAISES[n.p]?n.p:'',a:n.a||null})).sort((a,b)=>b.d-a.d);
   UPDATED=j.updated||0;
   render();
+  if(!SITE){try{SITE=await (await fetch('data/site.json',{cache:'no-store'})).json()}catch(e){SITE={}}
+   if(SITE.whatsapp){$('wa').href=SITE.whatsapp;$('wa').hidden=false}
+   if(SITE.newsletter){$('nl').action='https://buttondown.com/api/emails/embed-subscribe/'+encodeURIComponent(SITE.newsletter);$('nl').hidden=false}
+   $('join').hidden=!(SITE.whatsapp||SITE.newsletter);
+   if(SITE.goatcounter){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+SITE.goatcounter+'.goatcounter.com/count';document.head.appendChild(s)}}
  }catch(e){
   if(!D.length){$('lead').innerHTML='';$('list').innerHTML='<li class="empty">No se han podido cargar las noticias. Vuelve a intentarlo en unos minutos.</li>'}
  }

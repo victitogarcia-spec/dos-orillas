@@ -30,11 +30,24 @@ Con Haiku y 30 noticias al día el gasto es de aproximadamente 1-2 € al mes.
 
 Para añadir o quitar medios, edita `feeds.json` (`region`: `ES`, `LATAM` o el código del país: `CO`, `VE`, `PE`, `EC`, `AR`, `HN`, `BO`, `MX`, `CU`, `DO`, `PY`, `CL`).
 
+## Ajustes de la web (`site.json`)
+
+| Campo | Para qué sirve |
+|---|---|
+| `url` | Dirección pública de la web (cámbiala si pones dominio propio). |
+| `owner`, `nif`, `email` | Datos del titular para el aviso legal y el correo de correcciones. |
+| `whatsapp` | Enlace de invitación a tu canal de WhatsApp. Aparece un botón «Unirme al canal». |
+| `newsletter` | Tu nombre de usuario en [Buttondown](https://buttondown.com) (gratis hasta 100 suscriptores). Aparece el formulario del boletín. |
+| `goatcounter` | Tu código de [GoatCounter](https://www.goatcounter.com) para contar visitas sin cookies. |
+
+Tras cambiar `site.json`, el proceso automático regenera las páginas en la siguiente pasada (o lánzalo a mano en Actions).
+
 ## Probar en local
 
 ```bash
 npm install
 DRY_RUN=1 node scripts/update.mjs                # solo muestra qué elegiría, sin gastar
 ANTHROPIC_API_KEY=... node scripts/update.mjs     # redacta de verdad
+node scripts/build.mjs                            # genera las páginas de cada noticia
 npx serve .                                       # abre la web en http://localhost:3000
 ```
