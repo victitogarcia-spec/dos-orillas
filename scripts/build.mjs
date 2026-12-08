@@ -76,8 +76,11 @@ function articlePage(n, all) {
   const path = `noticias/${slug(n)}.html`, url = `${BASE}/${path}`;
   const [cn] = CATS[n.k];
   const label = cn + (PAISES[n.p] ? " · " + PAISES[n.p] : "");
-  const rel = all.filter((x) => x !== n && (n.p ? x.p === n.p : x.k === n.k)).slice(0, 5);
-  if (rel.length < 4) rel.push(...all.filter((x) => x !== n && x.k === n.k && !rel.includes(x)).slice(0, 5 - rel.length));
+  // Tarjetas del final: solo noticias ya redactadas; primero mismo país, luego misma sección, luego las más recientes
+  const pool = all.filter((x) => x !== n && x.a);
+  const rel = [];
+  for (const f of [(x) => n.p && x.p === n.p, (x) => x.k === n.k, () => true])
+    for (const x of pool) if (rel.length < 6 && !rel.includes(x) && f(x)) rel.push(x);
   const src = n.a.fuentes || [];
   const ld = {
     "@context": "https://schema.org", "@type": "NewsArticle", headline: n.t, description: n.a.sum,
@@ -100,8 +103,8 @@ ${n.a.ti?.length ? `<aside class="ti"><h2>Qué significa para ti</h2><ul>${n.a.t
 <p class="fu">Redactado por ${esc(site.name)} a partir de: ${src.map(([f, u]) => u ? `<a href="${esc(u)}" rel="noopener nofollow">${esc(f)}</a>` : esc(f)).join(", ")}. Esta noticia es informativa y no constituye asesoramiento legal. ¿Ves un error? <a href="../quienes-somos.html#correcciones">Avísanos</a>.</p>
 ${shareBar(n, url)}
 </article>
-${rel.length ? `<h2 class="relh">Más sobre este tema</h2><ul class="rel">${rel.map((x) => `<li><a href="${x.a ? slug(x) + ".html" : "../#" + x.k}"><h3>${esc(x.t)}</h3><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a></li>`).join("")}</ul>` : ""}
 </main>
+${rel.length ? `<section class="wrap more"><h2 class="relh">Te puede interesar</h2><div class="cards">${rel.map((x) => `<a class="card" href="${slug(x)}.html"><span class="kick">${esc(CATS[x.k][0] + (PAISES[x.p] ? " · " + PAISES[x.p] : ""))}</span><h3>${esc(x.t)}</h3><p>${esc(x.a.sum.length > 150 ? x.a.sum.slice(0, 150).replace(/\s+\S*$/, "") + "…" : x.a.sum)}</p><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a>`).join("")}</div></section>` : ""}
 <script>document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.querySelector('span').textContent='¡Copiado!';setTimeout(()=>b.querySelector('span').textContent='Copiar enlace',2000)}).catch(()=>{})});</script>`;
   return { path, html: shell({ title: `${n.t} | ${site.name}`, desc: n.a.sum, path, depth: 1, current: n.k, body,
     head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${ld.datePublished}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` }) };

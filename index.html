@@ -175,7 +175,7 @@ const slug=n=>n.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').
 const link=n=>n.a?'noticias/'+slug(n)+'.html':'#noticia-'+n.id;
 const orig=n=>'https://news.google.com/search?q='+encodeURIComponent('"'+n.t+'"')+'&hl=es&gl=ES&ceid=ES:es';
 const tag=n=>{const c=CATS[n.k];const lbl=c.n+(n.p?' · '+PAISES[n.p][0]:'');return `<div class="kick">${esc(lbl)}</div>`};
-const srcl=n=>`${n.a?'<b class="aqui">Leer aquí</b> · ':''}<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>`;
+const srcl=n=>`<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>`;
 
 const TABS=[['portada','Portada']].concat(Object.entries(CATS).map(([k,v])=>[k,v.n]));
 const byId=id=>D.find(n=>n.id===id);
@@ -199,19 +199,18 @@ function render(){
  let r=route();const q=$('q').value.trim().toLowerCase();
  const det=r.startsWith('noticia-')?byId(r.slice(8)):null;
  $('feed').hidden=!!det;$('det').hidden=!det;
- if(det){detail(det);r=det.k}
+ if(det){location.replace(link(det));return}
  $('tabs').innerHTML=TABS.map(([k,n])=>`<a href="#${k}" ${k===r?'aria-current="page"':''}>${esc(n)}</a>`).join('');
  let items=D;
  if(r==='latam'&&pais)items=D.filter(n=>n.k==='latam').sort((a,b)=>(b.p===pais)-(a.p===pais)||b.d-a.d);
- else if(r!=='portada')items=D.filter(n=>n.k===r);
- else{const seen={};items=D.filter(n=>{seen[n.k]=(seen[n.k]||0)+1;return n.a||seen[n.k]<=3}).sort((a,b)=>!!b.a-!!a.a||b.d-a.d)}
+ else if(r!=='portada')items=D.filter(n=>n.k===r); 
  if(r!=='portada'&&!(r==='latam'&&pais))items=items.slice().sort((a,b)=>!!b.a-!!a.a||b.d-a.d);
  if(q)items=items.filter(n=>(n.t+' '+n.s).toLowerCase().includes(q));
  $('sec').textContent=r==='portada'?'Portada':CATS[r].n;
  const lead=q?[]:items.slice(0,5),rest=q?items:items.slice(5);
  const li=n=>`<li><a href="${link(n)}"><span>${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></span></a></li>`;
  $('lead').innerHTML=lead.length?`<a class="top" href="${link(lead[0])}">${tag(lead[0])}<h3>${esc(lead[0].t)}</h3>${lead[0].a?`<p>${esc(lead[0].a.sum)}</p>`:''}<div class="src">${srcl(lead[0])}</div></a>`+(lead.length>1?`<div class="grid">${lead.slice(1).map(n=>`<a href="${link(n)}">${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a>`).join('')}</div>`:''):'';
- $('list').innerHTML=rest.length?rest.map(li).join(''):(lead.length?'':'<li class="empty">No hay titulares que coincidan con tu búsqueda.</li>');
+ $('list').innerHTML=rest.length?rest.map(li).join(''):(lead.length?'':`<li class="empty">${q?'No hay titulares que coincidan con tu búsqueda.':'Todavía no hay noticias en esta sección. La web se actualiza cada pocos minutos.'}</li>`);
  const mine=pais?D.filter(n=>n.p===pais).slice(0,5):[];
  $('mineh').textContent=pais?'Desde '+PAISES[pais][0]:'Desde tu país';
  $('mine').innerHTML=pais?(mine.length?mine.map(n=>`<li><a href="${link(n)}"><h3>${esc(n.t)}</h3><small>${esc(n.s)} · ${ago(n.d)}</small></a></li>`).join(''):'<li>Aún no hay titulares de hoy.</li>'):'<li class="hint">Elige tu país y verás aquí sus noticias.</li>';
@@ -237,7 +236,8 @@ async function load(){
   const r=await fetch('data/news.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
   const j=await r.json();
-  D=(j.items||[]).filter(n=>CATS[n.k]).map(n=>({...n,p:PAISES[n.p]?n.p:'',a:n.a||null})).sort((a,b)=>b.d-a.d);
+  D=(j.items||[]).filter(n=>CATS[n.k]&&n.a).map(n=>({...n,p:PAISES[n.p]?n.p:''})).sort((a,b)=>b.d-a.d);
+  const h=location.hash.slice(1);if(/^noticia-[0-9a-f]+$/.test(h)){const n=byId(h.slice(8));if(n){location.replace(link(n));return}}
   UPDATED=j.updated||0;
   render();
   if(!SITE){try{SITE=await (await fetch('data/site.json',{cache:'no-store'})).json()}catch(e){SITE={}}

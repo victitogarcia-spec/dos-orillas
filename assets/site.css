@@ -45,3 +45,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 footer nav{border:0;display:flex;flex-wrap:wrap;gap:8px 18px}
 footer a{color:#fff}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.more{padding-bottom:56px}
+.more .relh{border-top:3px double var(--ink);padding-top:16px;margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--ink);padding-top:14px;text-decoration:none}
+.card h3{font-size:21px;line-height:1.2}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card p{margin:0;font-size:15px;color:#3d3631}
+.card .meta{font-size:13px;margin-top:auto}
