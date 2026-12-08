@@ -56,6 +56,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:clamp(24px,3.4vw
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid a{display:block;padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
 .grid a:nth-child(2n){padding:22px 0 22px 24px;border-left:1px solid var(--line)}
+.top img{display:block;width:100%;aspect-ratio:1200/627;object-fit:cover;background:var(--panel);margin-bottom:16px}
+.grid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel);margin-bottom:12px}
 .grid h3{font-size:clamp(20px,2vw,24px);line-height:1.15;margin:8px 0 0}
 .list{list-style:none;margin:0;padding:0;counter-reset:n}
 .list li{border-bottom:1px solid var(--line);counter-increment:n}
@@ -151,7 +153,7 @@ footer{background:var(--ink);color:#d9d2ca;font-size:14px;padding:28px 0}
   </aside>
  </main>
 </div>
-<footer><div class="wrap foot"><span>Dos Orillas reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span><span class="fl2"><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#correcciones">Correcciones</a><a href="aviso-legal.html">Aviso legal y privacidad</a></span></div></footer>
+<footer><div class="wrap foot"><span>Dos Orillas reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span><span class="fl2"><a href="quienes-somos.html">Quiénes somos</a><a href="quienes-somos.html#correcciones">Correcciones</a><a href="aviso-legal.html">Aviso legal y privacidad</a><a href="https://www.pexels.com" rel="noopener">Fotos de Pexels</a></span></div></footer>
 <script>
 {
 const CATS={
@@ -175,6 +177,7 @@ const slug=n=>n.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').
 const link=n=>n.a?'noticias/'+slug(n)+'.html':'#noticia-'+n.id;
 const orig=n=>'https://news.google.com/search?q='+encodeURIComponent('"'+n.t+'"')+'&hl=es&gl=ES&ceid=ES:es';
 const tag=n=>{const c=CATS[n.k];const lbl=c.n+(n.p?' · '+PAISES[n.p][0]:'');return `<div class="kick">${esc(lbl)}</div>`};
+const pic=(n,s)=>n.a&&n.a.img?`<img src="${esc(n.a.img[s])}" alt="${s==='u'?esc(n.a.img.alt):''}" loading="lazy">`:'';
 const srcl=n=>`<span>${esc(n.s)}</span> · <span>${ago(n.d)}</span>`;
 
 const TABS=[['portada','Portada']].concat(Object.entries(CATS).map(([k,v])=>[k,v.n]));
@@ -209,7 +212,7 @@ function render(){
  $('sec').textContent=r==='portada'?'Portada':CATS[r].n;
  const lead=q?[]:items.slice(0,5),rest=q?items:items.slice(5);
  const li=n=>`<li><a href="${link(n)}"><span>${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></span></a></li>`;
- $('lead').innerHTML=lead.length?`<a class="top" href="${link(lead[0])}">${tag(lead[0])}<h3>${esc(lead[0].t)}</h3>${lead[0].a?`<p>${esc(lead[0].a.sum)}</p>`:''}<div class="src">${srcl(lead[0])}</div></a>`+(lead.length>1?`<div class="grid">${lead.slice(1).map(n=>`<a href="${link(n)}">${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a>`).join('')}</div>`:''):'';
+ $('lead').innerHTML=lead.length?`<a class="top" href="${link(lead[0])}">${pic(lead[0],'u')}${tag(lead[0])}<h3>${esc(lead[0].t)}</h3>${lead[0].a?`<p>${esc(lead[0].a.sum)}</p>`:''}<div class="src">${srcl(lead[0])}</div></a>`+(lead.length>1?`<div class="grid">${lead.slice(1).map(n=>`<a href="${link(n)}">${pic(n,'m')}${tag(n)}<h3>${esc(n.t)}</h3><div class="src">${srcl(n)}</div></a>`).join('')}</div>`:''):'';
  $('list').innerHTML=rest.length?rest.map(li).join(''):(lead.length?'':`<li class="empty">${q?'No hay titulares que coincidan con tu búsqueda.':'Todavía no hay noticias en esta sección. La web se actualiza cada pocos minutos.'}</li>`);
  const mine=pais?D.filter(n=>n.p===pais).slice(0,5):[];
  $('mineh').textContent=pais?'Desde '+PAISES[pais][0]:'Desde tu país';

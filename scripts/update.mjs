@@ -103,7 +103,7 @@ async function articleText(item) {
 const SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["relevante", "titular", "entradilla", "cuerpo", "que_significa", "seccion", "pais"],
+  required: ["relevante", "titular", "entradilla", "cuerpo", "que_significa", "seccion", "pais", "imagen"],
   properties: {
     relevante: { type: "boolean", description: "false si la noticia no interesa a latinoamericanos que viven en España o no hay hechos suficientes" },
     titular: { type: "string" },
@@ -112,6 +112,7 @@ const SCHEMA = {
     que_significa: { type: "array", items: { type: "string" }, description: "0 a 3 consejos prácticos para la comunidad latina en España; vacío si no aplica" },
     seccion: { type: "string", enum: SECTIONS },
     pais: { type: "string", enum: ["", ...Object.keys(COUNTRIES)] },
+    imagen: { type: "string", description: "2 a 4 palabras en inglés para buscar una foto de archivo genérica que ilustre el tema" },
   },
 };
 
@@ -125,7 +126,8 @@ Reglas:
 - Tono informativo y cercano, sin opinión.
 - "que_significa": solo consejos prácticos y prudentes que se deriven de la noticia (trámites, plazos, dónde informarse). Nunca asesoramiento legal o financiero personalizado.
 - Secciones: papeles = política migratoria y extranjería; trabajo = empleo y vivienda; comunidad = latinoamericanos en España; espana = actualidad española general; latam = actualidad de un país latinoamericano; dinero = remesas, divisas, economía doméstica; deportes; cultura = cultura, ocio y planes.
-- "pais": el país latinoamericano protagonista, si lo hay.`;
+- "pais": el país latinoamericano protagonista, si lo hay.
+- "imagen": palabras en inglés para buscar una foto de archivo que ilustre el tema con un lugar, un objeto o una escena sin personas reconocibles (por ejemplo "passport documents desk", "madrid street", "money transfer phone", "football stadium"). Nunca el nombre de una persona.`;
 
 let client;
 async function rewrite(item, text) {
@@ -159,6 +161,22 @@ async function rewrite(item, text) {
 }
 
 // ---------- principal ----------
+// ---------- 4) foto de archivo (Pexels, gratis con clave PEXELS_API_KEY) ----------
+const PEXELS_API_KEY = process.env.PEXELS_API_KEY || "";
+async function photo(query, used) {
+  if (!PEXELS_API_KEY || !query) return null;
+  try {
+    const u = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
+    const r = await fetch(u, { headers: { Authorization: PEXELS_API_KEY }, signal: AbortSignal.timeout(15000) });
+    if (!r.ok) { console.log(`  · Pexels respondió ${r.status}`); return null; }
+    const { photos = [] } = await r.json();
+    const ph = photos.find((x) => !used.has(x.id)) || photos[0];
+    if (!ph) return null;
+    used.add(ph.id);
+    return { id: ph.id, u: ph.src.landscape, m: ph.src.medium, alt: ph.alt || "", by: ph.photographer, l: ph.url };
+  } catch (e) { console.log(`  · sin foto (${e.message})`); return null; }
+}
+
 async function main() {
   const feeds = JSON.parse(fs.readFileSync("feeds.json", "utf8"));
   const store = fs.existsSync(DATA) ? JSON.parse(fs.readFileSync(DATA, "utf8")) : { items: [] };
@@ -186,6 +204,7 @@ async function main() {
   console.log(`${queue.length} noticias nuevas; ${today} redactadas en las últimas 24 h; en esta pasada se redactan hasta ${limit}.`);
 
   const skipped = new Set(store.skipped || []);
+  const usedPhotos = new Set(store.items.slice(0, 60).map((i) => i.a?.img?.id).filter(Boolean));
   let done = 0;
   for (const it of queue) {
     if (done >= limit) break;
@@ -203,9 +222,10 @@ async function main() {
     if (!out || !out.relevante || !out.cuerpo?.length) { skipped.add(it.key); console.log("  · descartada"); continue; }
     const k = SECTIONS.includes(out.seccion) ? out.seccion : (it.region === "ES" ? "espana" : "latam");
     const p = COUNTRIES[out.pais] ? out.pais : (COUNTRIES[it.region] ? it.region : "");
+    const img = await photo(out.imagen, usedPhotos);
     store.items.push({
       id: shortId(it.key), key: it.key, t: out.titular, s: it.source, d: it.date, pub: Date.now(), k, p,
-      a: { sum: out.entradilla, body: out.cuerpo, ti: out.que_significa?.length ? out.que_significa : null, fuentes: [[it.source, it.link]] },
+      a: { sum: out.entradilla, body: out.cuerpo, ti: out.que_significa?.length ? out.que_significa : null, fuentes: [[it.source, it.link]], ...(img ? { img } : {}) },
     });
     done++;
     console.log(`  ✓ publicada en ${k}${p ? " / " + p : ""}`);

@@ -26,6 +26,7 @@ jobs:
       - name: Leer fuentes y redactar noticias
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           MODEL: ${{ vars.MODEL }}
           MAX_NEW: ${{ vars.MAX_NEW }}
           MAX_PER_DAY: ${{ vars.MAX_PER_DAY }}

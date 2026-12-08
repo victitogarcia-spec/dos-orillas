@@ -43,7 +43,7 @@ function shell({ title, desc, path, depth, head = "", body, current = "" }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${BASE}/${path}">
 <meta property="og:locale" content="es_ES">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="${/og:image/.test(head) ? "summary_large_image" : "summary"}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${up}assets/site.css">
@@ -57,7 +57,7 @@ ${head}${gc}
 <nav><div class="wrap tabs">${Object.entries(CATS).map(([k, [n, c]]) => `<a href="${up}./#${k}"${k === current ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div></nav>
 ${body}
 <footer><div class="wrap"><span>${esc(site.name)} reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span>
-<nav><a href="${up}quienes-somos.html">Quiénes somos</a><a href="${up}quienes-somos.html#correcciones">Correcciones</a><a href="${up}aviso-legal.html">Aviso legal y privacidad</a>${site.whatsapp ? `<a href="${esc(site.whatsapp)}">Canal de WhatsApp</a>` : ""}</nav></div></footer>
+<nav><a href="${up}quienes-somos.html">Quiénes somos</a><a href="${up}quienes-somos.html#correcciones">Correcciones</a><a href="${up}aviso-legal.html">Aviso legal y privacidad</a><a href="https://www.pexels.com" rel="noopener">Fotos de Pexels</a>${site.whatsapp ? `<a href="${esc(site.whatsapp)}">Canal de WhatsApp</a>` : ""}</nav></div></footer>
 </body>
 </html>`;
 }
@@ -89,6 +89,7 @@ function articlePage(n, all) {
     author: { "@type": "Organization", name: site.name, url: BASE + "/" },
     publisher: { "@type": "Organization", name: site.name, url: BASE + "/" },
     isBasedOn: src.filter((f) => f[1]).map((f) => f[1]),
+    ...(n.a.img ? { image: n.a.img.u } : {}),
   };
   const body = `<main class="art">
 <a class="back" href="../#${n.k}">← ${esc(cn)}</a>
@@ -96,6 +97,7 @@ function articlePage(n, all) {
 <a class="kick" href="../#${n.k}">${esc(label)}</a>
 <h1>${esc(n.t)}</h1>
 <p class="meta">${esc(site.name)} · ${fecha(n.pub || n.d)} · Fuente: ${esc(n.s)}</p>
+${n.a.img ? `<figure class="photo"><img src="${esc(n.a.img.u)}" alt="${esc(n.a.img.alt)}" width="1200" height="627"><figcaption>Imagen de archivo. Foto: <a href="${esc(n.a.img.l)}" rel="noopener">${esc(n.a.img.by)} / Pexels</a></figcaption></figure>` : ""}
 ${shareBar(n, url)}
 <p class="sumlead">${esc(n.a.sum)}</p>
 <div class="body">${n.a.body.map((x) => x.startsWith("## ") ? `<h3>${esc(x.slice(3))}</h3>` : `<p>${esc(x)}</p>`).join("\n")}</div>
@@ -104,10 +106,10 @@ ${n.a.ti?.length ? `<aside class="ti"><h2>Qué significa para ti</h2><ul>${n.a.t
 ${shareBar(n, url)}
 </article>
 </main>
-${rel.length ? `<section class="wrap more"><h2 class="relh">Te puede interesar</h2><div class="cards">${rel.map((x) => `<a class="card" href="${slug(x)}.html"><span class="kick">${esc(CATS[x.k][0] + (PAISES[x.p] ? " · " + PAISES[x.p] : ""))}</span><h3>${esc(x.t)}</h3><p>${esc(x.a.sum.length > 150 ? x.a.sum.slice(0, 150).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "") + "…" : x.a.sum)}</p><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a>`).join("")}</div></section>` : ""}
+${rel.length ? `<section class="wrap more"><h2 class="relh">Te puede interesar</h2><div class="cards">${rel.map((x) => `<a class="card" href="${slug(x)}.html">${x.a.img ? `<img src="${esc(x.a.img.m)}" alt="" loading="lazy">` : ""}<span class="kick">${esc(CATS[x.k][0] + (PAISES[x.p] ? " · " + PAISES[x.p] : ""))}</span><h3>${esc(x.t)}</h3><p>${esc(x.a.sum.length > 150 ? x.a.sum.slice(0, 150).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "") + "…" : x.a.sum)}</p><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a>`).join("")}</div></section>` : ""}
 <script>document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.querySelector('span').textContent='¡Copiado!';setTimeout(()=>b.querySelector('span').textContent='Copiar enlace',2000)}).catch(()=>{})});</script>`;
   return { path, html: shell({ title: `${n.t} | ${site.name}`, desc: n.a.sum, path, depth: 1, current: n.k, body,
-    head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${ld.datePublished}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` }) };
+    head: `<meta property="og:type" content="article">\n${n.a.img ? `<meta property="og:image" content="${esc(n.a.img.u)}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="627">\n` : ""}<meta property="article:published_time" content="${ld.datePublished}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` }) };
 }
 
 function aboutPage() {

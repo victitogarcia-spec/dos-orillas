@@ -53,3 +53,8 @@ footer a{color:#fff}
 .card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card p{margin:0;font-size:15px;color:#3d3631}
 .card .meta{font-size:13px;margin-top:auto}
+.photo{margin:18px 0 6px}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:1200/627;object-fit:cover;background:var(--panel)}
+.photo figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.photo figcaption a{color:inherit}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel);margin-bottom:4px}
