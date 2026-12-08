@@ -104,7 +104,7 @@ ${n.a.ti?.length ? `<aside class="ti"><h2>Qué significa para ti</h2><ul>${n.a.t
 ${shareBar(n, url)}
 </article>
 </main>
-${rel.length ? `<section class="wrap more"><h2 class="relh">Te puede interesar</h2><div class="cards">${rel.map((x) => `<a class="card" href="${slug(x)}.html"><span class="kick">${esc(CATS[x.k][0] + (PAISES[x.p] ? " · " + PAISES[x.p] : ""))}</span><h3>${esc(x.t)}</h3><p>${esc(x.a.sum.length > 150 ? x.a.sum.slice(0, 150).replace(/\s+\S*$/, "") + "…" : x.a.sum)}</p><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a>`).join("")}</div></section>` : ""}
+${rel.length ? `<section class="wrap more"><h2 class="relh">Te puede interesar</h2><div class="cards">${rel.map((x) => `<a class="card" href="${slug(x)}.html"><span class="kick">${esc(CATS[x.k][0] + (PAISES[x.p] ? " · " + PAISES[x.p] : ""))}</span><h3>${esc(x.t)}</h3><p>${esc(x.a.sum.length > 150 ? x.a.sum.slice(0, 150).replace(/\s+\S*$/, "").replace(/[.,;:]$/, "") + "…" : x.a.sum)}</p><span class="meta">${esc(x.s)} · ${fecha(x.pub || x.d)}</span></a>`).join("")}</div></section>` : ""}
 <script>document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.querySelector('span').textContent='¡Copiado!';setTimeout(()=>b.querySelector('span').textContent='Copiar enlace',2000)}).catch(()=>{})});</script>`;
   return { path, html: shell({ title: `${n.t} | ${site.name}`, desc: n.a.sum, path, depth: 1, current: n.k, body,
     head: `<meta property="og:type" content="article">\n<meta property="article:published_time" content="${ld.datePublished}">\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` }) };
