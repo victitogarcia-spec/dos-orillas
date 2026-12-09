@@ -14,7 +14,7 @@ Cada 15 minutos un proceso automático:
 1. **Clave de la IA.** Crea una clave en [platform.claude.com](https://platform.claude.com) → *API keys* y añade saldo en *Billing*.
 2. **Guardar la clave en GitHub.** En este repositorio: *Settings → Secrets and variables → Actions → New repository secret*. Nombre: `ANTHROPIC_API_KEY`. Valor: la clave. Nunca la pegues en el código ni en un chat.
 
-   **Fotos (opcional, gratis).** Crea una cuenta en pexels.com, pide tu clave en pexels.com/api y guárdala igual, como secreto `PEXELS_API_KEY`. Cada noticia nueva llevará una foto de archivo con el crédito del fotógrafo. Sin esa clave las noticias salen sin foto.
+   **Fotos (opcional, gratis).** Crea una cuenta de desarrollador en unsplash.com/developers, crea una aplicación y guarda su *Access Key* igual, como secreto `UNSPLASH_ACCESS_KEY`. También vale una clave de Pexels como `PEXELS_API_KEY`. Cada noticia nueva llevará una foto de archivo con el crédito del fotógrafo. Sin esa clave las noticias salen sin foto.
 3. **Publicar la web.** *Settings → Pages → Build and deployment*: Source «Deploy from a branch», rama `main`, carpeta `/ (root)`. La web quedará en `https://<tu-usuario>.github.io/dos-orillas/`.
 4. **Probar.** *Actions → Actualizar noticias → Run workflow*. En el registro verás qué fuentes responden y qué noticias se publican.
 

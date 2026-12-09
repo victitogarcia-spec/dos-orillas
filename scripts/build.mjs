@@ -57,7 +57,7 @@ ${head}${gc}
 <nav><div class="wrap tabs">${Object.entries(CATS).map(([k, [n, c]]) => `<a href="${up}./#${k}"${k === current ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</div></nav>
 ${body}
 <footer><div class="wrap"><span>${esc(site.name)} reúne y explica noticias de medios de España y Latinoamérica. Cada noticia cita su fuente.</span>
-<nav><a href="${up}quienes-somos.html">Quiénes somos</a><a href="${up}quienes-somos.html#correcciones">Correcciones</a><a href="${up}aviso-legal.html">Aviso legal y privacidad</a><a href="https://www.pexels.com" rel="noopener">Fotos de Pexels</a>${site.whatsapp ? `<a href="${esc(site.whatsapp)}">Canal de WhatsApp</a>` : ""}</nav></div></footer>
+<nav><a href="${up}quienes-somos.html">Quiénes somos</a><a href="${up}quienes-somos.html#correcciones">Correcciones</a><a href="${up}aviso-legal.html">Aviso legal y privacidad</a><a href="${up}quienes-somos.html#fotos">Fotos</a>${site.whatsapp ? `<a href="${esc(site.whatsapp)}">Canal de WhatsApp</a>` : ""}</nav></div></footer>
 </body>
 </html>`;
 }
@@ -97,7 +97,7 @@ function articlePage(n, all) {
 <a class="kick" href="../#${n.k}">${esc(label)}</a>
 <h1>${esc(n.t)}</h1>
 <p class="meta">${esc(site.name)} · ${fecha(n.pub || n.d)} · Fuente: ${esc(n.s)}</p>
-${n.a.img ? `<figure class="photo"><img src="${esc(n.a.img.u)}" alt="${esc(n.a.img.alt)}" width="1200" height="627"><figcaption>Imagen de archivo. Foto: <a href="${esc(n.a.img.l)}" rel="noopener">${esc(n.a.img.by)} / Pexels</a></figcaption></figure>` : ""}
+${n.a.img ? `<figure class="photo"><img src="${esc(n.a.img.u)}" alt="${esc(n.a.img.alt)}" width="1200" height="627"><figcaption>Imagen de archivo. Foto: <a href="${esc(n.a.img.bl || n.a.img.l)}" rel="noopener">${esc(n.a.img.by)}</a> / <a href="${esc(n.a.img.fl || n.a.img.l)}" rel="noopener">${esc(n.a.img.from || "Pexels")}</a></figcaption></figure>` : ""}
 ${shareBar(n, url)}
 <p class="sumlead">${esc(n.a.sum)}</p>
 <div class="body">${n.a.body.map((x) => x.startsWith("## ") ? `<h3>${esc(x.slice(3))}</h3>` : `<p>${esc(x)}</p>`).join("\n")}</div>
@@ -119,6 +119,8 @@ function aboutPage() {
 <h2>Cómo trabajamos</h2>
 <p>Seguimos cada pocos minutos a una treintena de medios de España y Latinoamérica. Cuando una noticia interesa a nuestra comunidad, la leemos completa y escribimos nuestra propia versión, con un recuadro «Qué significa para ti» con consejos prácticos. Para redactar usamos herramientas de inteligencia artificial bajo instrucciones estrictas: mantener los hechos del original, no inventar datos y no copiar el texto de otros medios.</p>
 <p>Al final de cada noticia citamos siempre el medio original y enlazamos a él. Nuestras noticias son informativas y no sustituyen el asesoramiento de un abogado o de la Administración.</p>
+<h2 id="fotos">Fotos</h2>
+<p>Las fotos que acompañan a las noticias son imágenes de archivo de bancos gratuitos, <a href="https://unsplash.com/?utm_source=dos_orillas&amp;utm_medium=referral">Unsplash</a> y <a href="https://www.pexels.com">Pexels</a>, y citan siempre a su autor. Ilustran el tema de la noticia: no son fotos del suceso concreto.</p>
 <h2 id="correcciones">Correcciones</h2>
 <p>Si ves un error en una noticia, escríbenos a ${site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : blank("", "correo de contacto")} indicando la noticia. Corregimos lo antes posible y, si el error cambia el sentido de la noticia, lo indicamos al final del texto.</p>
 <h2>Independencia</h2>

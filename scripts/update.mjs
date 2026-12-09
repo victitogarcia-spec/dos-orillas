@@ -161,20 +161,35 @@ async function rewrite(item, text) {
 }
 
 // ---------- principal ----------
-// ---------- 4) foto de archivo (Pexels, gratis con clave PEXELS_API_KEY) ----------
+// ---------- 4) foto de archivo (gratis: Unsplash con UNSPLASH_ACCESS_KEY o Pexels con PEXELS_API_KEY) ----------
+const UNSPLASH_KEY = process.env.UNSPLASH_ACCESS_KEY || "";
 const PEXELS_API_KEY = process.env.PEXELS_API_KEY || "";
+const UTM = "utm_source=dos_orillas&utm_medium=referral";
+async function getJSON(u, headers) {
+  const r = await fetch(u, { headers, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
 async function photo(query, used) {
-  if (!PEXELS_API_KEY || !query) return null;
+  if (!query) return null;
   try {
-    const u = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`;
-    const r = await fetch(u, { headers: { Authorization: PEXELS_API_KEY }, signal: AbortSignal.timeout(15000) });
-    if (!r.ok) { console.log(`  · Pexels respondió ${r.status}`); return null; }
-    const { photos = [] } = await r.json();
-    const ph = photos.find((x) => !used.has(x.id)) || photos[0];
-    if (!ph) return null;
-    used.add(ph.id);
-    return { id: ph.id, u: ph.src.landscape, m: ph.src.medium, alt: ph.alt || "", by: ph.photographer, l: ph.url };
-  } catch (e) { console.log(`  · sin foto (${e.message})`); return null; }
+    if (UNSPLASH_KEY) {
+      const h = { Authorization: `Client-ID ${UNSPLASH_KEY}`, "Accept-Version": "v1" };
+      const { results = [] } = await getJSON(`https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape&content_filter=high`, h);
+      const ph = results.find((x) => !used.has(x.id)) || results[0];
+      if (ph) {
+        used.add(ph.id);
+        if (ph.links?.download_location) fetch(ph.links.download_location, { headers: h }).catch(() => {}); // aviso de uso que pide Unsplash
+        return { id: ph.id, u: `${ph.urls.raw}&w=1200&h=627&fit=crop`, m: ph.urls.small, alt: ph.alt_description || "", by: ph.user?.name || "", bl: `${ph.user?.links?.html}?${UTM}`, l: `${ph.links.html}?${UTM}`, from: "Unsplash", fl: `https://unsplash.com/?${UTM}` };
+      }
+    }
+    if (PEXELS_API_KEY) {
+      const { photos = [] } = await getJSON(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=8&orientation=landscape`, { Authorization: PEXELS_API_KEY });
+      const ph = photos.find((x) => !used.has(x.id)) || photos[0];
+      if (ph) { used.add(ph.id); return { id: ph.id, u: ph.src.landscape, m: ph.src.medium, alt: ph.alt || "", by: ph.photographer, l: ph.url, from: "Pexels", fl: "https://www.pexels.com" }; }
+    }
+  } catch (e) { console.log(`  · sin foto (${e.message})`); }
+  return null;
 }
 
 async function main() {
