@@ -205,9 +205,15 @@ async function main() {
 
   const skipped = new Set(store.skipped || []);
   const usedPhotos = new Set(store.items.slice(0, 60).map((i) => i.a?.img?.id).filter(Boolean));
-  let done = 0;
+  if (!DRY_RUN && !process.env.ANTHROPIC_API_KEY) {
+    console.log("Falta el secreto ANTHROPIC_API_KEY en GitHub: no se redacta nada hasta que se añada.");
+    return;
+  }
+  let done = 0, tries = 0;
+  const maxTries = Math.max(10, limit * 6); // tope de intentos por pasada para no recorrer toda la cola
   for (const it of queue) {
-    if (done >= limit) break;
+    if (done >= limit || tries >= maxTries) break;
+    tries++;
     console.log(`→ [${it.source}] ${it.title}`);
     if (DRY_RUN) { done++; continue; }
     const text = await articleText(it);
@@ -217,7 +223,9 @@ async function main() {
     catch (e) {
       if (e instanceof Anthropic.AuthenticationError) throw new Error("La clave ANTHROPIC_API_KEY no es válida.");
       if (e instanceof Anthropic.RateLimitError) { console.log("  · límite de uso alcanzado; se sigue en la próxima ejecución"); break; }
-      console.log(`  · error: ${e.message}`); continue;
+      console.log(`  · error: ${e.message}`);
+      if (/authentication/i.test(e.message)) throw new Error("No se puede usar la API de Anthropic: revisa el secreto ANTHROPIC_API_KEY.");
+      continue;
     }
     if (!out || !out.relevante || !out.cuerpo?.length) { skipped.add(it.key); console.log("  · descartada"); continue; }
     const k = SECTIONS.includes(out.seccion) ? out.seccion : (it.region === "ES" ? "espana" : "latam");
